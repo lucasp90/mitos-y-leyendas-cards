@@ -1,0 +1,35 @@
+name: Espejo de imágenes
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mirror
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # Sin bajar los PNG de cards/ ni las imágenes ya copiadas.
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: mirror
+      - run: pip install pillow==11.0.0
+      - run: python3 mirror/mirror.py
+      - name: Commit
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898269+github-actions[bot]@users.noreply.github.com'
+          git add --sparse webp mirror/failed.txt 2>/dev/null || git add --sparse mirror/failed.txt
+          if ! git diff --cached --quiet; then
+            git commit -q -m "Espejo: $(git diff --cached --name-only -- webp | wc -l) imágenes"
+            git push
+          fi
