@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Copia de a poco las imágenes del catálogo de myl-coleccion a webp/<edición>/<número>.webp.
 
-Cada corrida baja hasta LIMIT imágenes, una cada DELAY segundos, para no cargar myl.cl.
+Cada corrida baja hasta LIMIT imágenes, una cada DELAY segundos, para no cargar myl.cl. Una edición
+cuyas primeras PROBE imágenes no existen (las 9 más viejas en api.myl.cl) se saltea en esa corrida.
 """
 import io
 import json
@@ -19,6 +20,7 @@ OUT = Path('webp')
 FAILED = Path('mirror/failed.txt')
 LIMIT = int(os.environ.get('LIMIT', 400))
 DELAY = float(os.environ.get('DELAY', 1.5))
+PROBE = 5
 WIDTH = 360
 UA = 'myl-coleccion-mirror (+https://github.com/lucasp90/mitos-y-leyendas-cards)'
 
@@ -48,14 +50,22 @@ def main():
         todo.setdefault(key, p[11] if len(p) > 11 and p[11] else f'https://api.myl.cl/static/cards/{edition}/{number}.png')
 
     print(f'Faltan {len(todo)} imágenes; esta corrida baja hasta {LIMIT}.')
-    saved = 0
-    for key, url in list(todo.items())[:LIMIT]:
+    saved = tried = 0
+    misses = {}  # 404 seguidos por edición: tras PROBE, el resto de la edición se saltea en esta corrida
+    for key, url in todo.items():
+        edition = key.split('/')[0]
+        if tried >= LIMIT:
+            break
+        if misses.get(edition, 0) >= PROBE:
+            continue
+        tried += 1
         try:
             image = Image.open(io.BytesIO(get(url))).convert('RGBA')
         except urllib.error.HTTPError as e:
             # Las que no existen no se reintentan; los errores temporales sí, en la próxima corrida.
             if e.code in (403, 404, 410):
                 failed.add(key)
+                misses[edition] = misses.get(edition, 0) + 1
             print(f'{key}: HTTP {e.code} {url}')
             continue
         except Exception as e:  # noqa: BLE001
@@ -63,6 +73,7 @@ def main():
             continue
         finally:
             time.sleep(DELAY)
+        misses[edition] = -LIMIT
         image.thumbnail((WIDTH, WIDTH * 2), Image.LANCZOS)
         dest = OUT / f'{key}.webp'
         dest.parent.mkdir(parents=True, exist_ok=True)
