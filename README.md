@@ -4,8 +4,9 @@
 
 ## Espejo WebP del catálogo
 
-`webp/<edición>/<número>.webp` tiene las imágenes de todas las cartas del catálogo de
-[myl-coleccion](https://github.com/lucasp90/myl-coleccion) a 360 px de ancho. Se sirven por jsDelivr:
+`webp/<edición>/<número>.webp` tiene las imágenes de las cartas de **Primer Bloque (PB)** y
+**Primera Era (PE)** del catálogo de [myl-coleccion](https://github.com/lucasp90/myl-coleccion) a
+360 px de ancho (priorizando PB). Se sirven por jsDelivr:
 
 ```
 https://cdn.jsdelivr.net/gh/lucasp90/mitos-y-leyendas-cards@main/webp/<edición>/<número>.webp
