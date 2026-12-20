@@ -37,7 +37,10 @@ def main():
     failed = set(FAILED.read_text().split()) if FAILED.exists() else set()
     todo = {}
     for p in catalog['printings']:
-        edition, number = p[1], p[2]
+        # p[11] == '': carta sin imagen usable; p[12]: número de api.myl.cl cuando difiere del impreso.
+        if len(p) > 11 and p[11] == '':
+            continue
+        edition, number = p[1], p[12] if len(p) > 12 else p[2]
         key = f'{edition}/{number}'
         path = OUT / f'{key}.webp'
         if key in failed or str(path) in existing or path.exists():
