@@ -16,6 +16,7 @@ from pathlib import Path
 from PIL import Image
 
 CATALOG = 'https://lucasp90.github.io/myl-coleccion/catalog.json'
+ALLOWED_BLOCKS = ('PB', 'PE')
 OUT = Path('webp')
 FAILED = Path('mirror/failed.txt')
 LIMIT = int(os.environ.get('LIMIT', 400))
@@ -33,12 +34,21 @@ def get(url):
 
 def main():
     catalog = json.loads(get(CATALOG))
+    # Solo Primer Bloque (PB) y Primera Era (PE), priorizando PB primero.
+    block_rank = {block: idx for idx, block in enumerate(ALLOWED_BLOCKS)}
+    edition_rank = {
+        e[0]: (block_rank[e[4]], idx)
+        for idx, e in enumerate(catalog['editions'])
+        if len(e) > 4 and e[4] in block_rank
+    }
     # El workflow hace checkout sin webp/ (crece mucho): lo que ya está se lee del índice de git.
     existing = set(subprocess.run(['git', 'ls-tree', '-r', '--name-only', 'HEAD', '--', str(OUT)],
                                   capture_output=True, text=True, check=True).stdout.split())
     failed = set(FAILED.read_text().split()) if FAILED.exists() else set()
     todo = {}
     for p in catalog['printings']:
+        if p[1] not in edition_rank:
+            continue
         # p[11] == '': carta sin imagen usable; p[12]: número de api.myl.cl cuando difiere del impreso.
         if len(p) > 11 and p[11] == '':
             continue
@@ -47,12 +57,14 @@ def main():
         path = OUT / f'{key}.webp'
         if key in failed or str(path) in existing or path.exists():
             continue
-        todo.setdefault(key, p[11] if len(p) > 11 and p[11] else f'https://api.myl.cl/static/cards/{edition}/{number}.png')
+        url = p[11] if len(p) > 11 and p[11] else f'https://api.myl.cl/static/cards/{edition}/{number}.png'
+        todo.setdefault(key, (edition_rank[edition], url))
 
-    print(f'Faltan {len(todo)} imágenes; esta corrida baja hasta {LIMIT}.')
+    ordered_todo = sorted(todo.items(), key=lambda item: item[1][0])
+    print(f'Faltan {len(ordered_todo)} imágenes (PB/PE); esta corrida baja hasta {LIMIT}.')
     saved = tried = 0
     misses = {}  # 404 seguidos por edición: tras PROBE, el resto de la edición se saltea en esta corrida
-    for key, url in todo.items():
+    for key, (_, url) in ordered_todo:
         edition = key.split('/')[0]
         if tried >= LIMIT:
             break
