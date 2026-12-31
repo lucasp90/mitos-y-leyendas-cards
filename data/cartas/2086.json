@@ -1,0 +1,7 @@
+[
+{"id":2053790,"number":"01","name":"Fe sin Límite","type":"Talismán","rarity":"Real","saga":"Espada Sagrada","cost":1,"ability":"Anula un Talismán.","flavour":"","image":""},
+{"id":2052183,"number":"02","name":"Dragón Dorado","type":"Talismán","rarity":"Real","saga":"Espada Sagrada","cost":0,"ability":"Dragón Dorado puede ser jugado en cualquier momento para anular una carta. Carta Unica.","flavour":"","image":""},
+{"id":2063339,"number":"03","name":"Red de Plata","type":"Talismán","rarity":"Cortesano","saga":"Hijos de Daana","cost":2,"ability":"Anula un Aliado oponente.","flavour":"","image":""},
+{"id":2049388,"number":"04","name":"Capa de Invisibilidad","type":"Talismán","rarity":"Real","saga":"Espada Sagrada","cost":2,"ability":"En respuesta a que tu oponente baje una carta, ésta es barajada en su mazo castillo. Esta habilidad no afecta a los oros.","flavour":"","image":""},
+{"id":2055355,"number":"05","name":"Guiza","type":"Tótem","rarity":"Real","saga":"Dominios de Ra","cost":5,"ability":"Cuando Guiza entra en juego, todos los Aliados pierden su Habilidad y son barajados. Mientras esté en juego, no se pueden jugar Aliados. En su Fase de Vigilia, cualquier jugador puede pagar 3 Oros para que uno de sus Tótem se considere un Aliado con fuerza igual a su coste hasta la Fase Final. Carta Única.","flavour":"","image":""}
+]

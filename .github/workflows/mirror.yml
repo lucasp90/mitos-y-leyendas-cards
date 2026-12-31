@@ -35,5 +35,6 @@ jobs:
           git add --sparse webp mirror/failed.txt 2>/dev/null || git add --sparse mirror/failed.txt
           if ! git diff --cached --quiet; then
             git commit -q -m "Espejo: $(git diff --cached --name-only -- webp | wc -l) imágenes"
+            git pull -q --rebase
             git push
           fi

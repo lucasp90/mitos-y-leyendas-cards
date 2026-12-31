@@ -1,0 +1,20 @@
+[
+{"id":19191,"number":"001","name":"Vampiro oriental","type":"Talismán","rarity":"Vasallo","saga":"El Reto","cost":1,"ability":"Roba dos cartas de tu Mazo Castillo. Luego, bota una carta de tu Mano.","flavour":""},
+{"id":19192,"number":"002","name":"Machitun","type":"Talismán","rarity":"Real","saga":"La Ira del Nahual","cost":2,"ability":"Reduce a cero todo el daño hecho por tu oponente este turno.","flavour":""},
+{"id":19193,"number":"003","name":"Posesion mayor","type":"Talismán","rarity":"Real","cost":2,"ability":"En respuesta a que un Aliado oponente entre en juego, juega Posesión Mayor para que ese Aliado entre en juego sin habilidad hasta la Fase Final.","flavour":""},
+{"id":19194,"number":"004","name":"Raza nocturna","type":"Oro","rarity":"Promocional","saga":"Mundo Gótico","cost":0,"ability":"Puedes destruir este Oro y pagar 3 Oros para destruir un Aliado en juego.","flavour":""},
+{"id":19195,"number":"005","name":"Armadura dorada","type":"Arma","rarity":"Real","saga":"El Reto","cost":2,"ability":"El portador gana 1 a la fuerza. Puedes desterrar esta Arma para anular un Talismán o Tótem de coste 3 o menos.","flavour":""},
+{"id":19196,"number":"006","name":"Huaraka","type":"Arma","rarity":"Real","cost":3,"ability":"El portador gana 1 a la fuerza. Cuando entra en juego, tu oponente baraja un Aliado que controle en al Mazo Castillo de su dueño.","flavour":""},
+{"id":19197,"number":"007","name":"Mirada de berserker","type":"Talismán","rarity":"Cortesano","cost":3,"ability":"Los jugadores destruyen una carta de cada tipo que controlen que no sea Oro.","flavour":""},
+{"id":19198,"number":"008","name":"Totem de serpiente","type":"Tótem","rarity":"Cortesano","saga":"La Ira del Nahual","cost":3,"ability":"En tu Fase de Vigilia, una vez por turno, tu oponente Bota 1 carta por cada Aliado que controle.","flavour":""},
+{"id":19199,"number":"009","name":"Torre del olvido","type":"Tótem","rarity":"Real","cost":2,"ability":"En tu Fase de Vigilia, una vez por turno, puedes desterrar una carta del Cementerio oponente.","flavour":""},
+{"id":19200,"number":"010","name":"Justa","type":"Talismán","rarity":"Real","cost":3,"ability":"Sólo puedes jugar este Talismán en tu turno. Copia el efecto de un Talismán de Coste 3 o menos que no sea Justa desde cualquier Cementerio. Luego, destierra ese Talismán.","flavour":""},
+{"id":19201,"number":"011","name":"Tarot","type":"Talismán","rarity":"Real","cost":4,"ability":"Puedes jugar esta carta desde tu Cementerio. Si lo haces, destiérrala. Tu oponente destierra una carta que controle que no sea Oro.","flavour":""},
+{"id":19202,"number":"012","name":"Teotihuacan","type":"Tótem","rarity":"Real","cost":3,"ability":"Una vez por turno, puedes descartar una carta de tu Mano para barajar 3 cartas de tu Cementerio en tu Mazo Castillo.","flavour":""},
+{"id":19203,"number":"013","name":"Rapto de idunn","type":"Talismán","rarity":"Real","cost":3,"ability":"Para jugar esta carta debes destruir un Aliado que controles. Gana el control de un Aliado oponente por el resto del juego.","flavour":""},
+{"id":19204,"number":"014","name":"Zhin ren","type":"Oro","rarity":"Vasallo","cost":0,"ability":"Puedes destruir este Oro y pagar 2 Oros para descartar una carta al azar de la Mano de tu oponente.","flavour":""},
+{"id":19205,"number":"015","name":"Corona triunfal","type":"Oro","rarity":"Vasallo","cost":0,"ability":"Sin habilidad","flavour":""},
+{"id":19206,"number":"016","name":"Trarilonco","type":"Oro","rarity":"Vasallo","cost":0,"ability":"Sin habilidad","flavour":""},
+{"id":19207,"number":"017","name":"Campana dedahmmazedi","type":"Oro","rarity":"Vasallo","cost":0,"ability":"Sin habilidad","flavour":""},
+{"id":19208,"number":"018","name":"Corona ducal","type":"Oro","rarity":"Vasallo","cost":0,"ability":"Sin habilidad","flavour":""}
+]

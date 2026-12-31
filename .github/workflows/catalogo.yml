@@ -1,0 +1,49 @@
+name: Catálogo
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths: ['data/**', 'catalogo/**', 'importar/**', '.github/workflows/catalogo.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: catalogo-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  catalogo:
+    runs-on: ubuntu-latest
+    steps:
+      # Sin bajar las imágenes.
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            data
+            catalogo
+            importar
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node --test catalogo/tests/*.test.mjs
+      - run: python3 -m unittest discover -s importar/tests
+      - run: node catalogo/generar.mjs
+      - name: Publicar catalog.json
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898269+github-actions[bot]@users.noreply.github.com'
+          for i in 1 2 3; do
+            node catalogo/generar.mjs
+            git add catalog.json
+            git diff --cached --quiet && exit 0
+            git commit -q -m 'Catálogo: regenerar catalog.json'
+            git push && exit 0
+            # Entró otro commit (gestor o espejo): se regenera sobre lo último.
+            git fetch -q origin main && git reset -q --hard origin/main
+          done
+          exit 1

@@ -1,0 +1,20 @@
+[
+{"id":19173,"number":"001","name":"Sakura","type":"Oro","rarity":"Vasallo","saga":"Espíritu de Dragón","cost":0,"ability":"Una vez por turno, si un Aliado que controles es destruido, baraja una carta de tu Cementerio en tu Mazo Castillo.","flavour":""},
+{"id":19174,"number":"002","name":"Espada de frey","type":"Arma","rarity":"Cortesano","saga":"Ragnarok","cost":3,"ability":"El portador gana 2 a la fuerza. Cada vez que el portador ataque, puedes robar una carta al final del turno.","flavour":""},
+{"id":19175,"number":"003","name":"Kitsune tsuki","type":"Talismán","rarity":"Real","saga":"Espíritu de Dragón","cost":5,"ability":"Tu oponente bota 1 carta de su Mazo Castillo por cada Oro que controle.","flavour":""},
+{"id":19176,"number":"004","name":"Juramento de los heroes","type":"Talismán","rarity":"Real","saga":"Ragnarok","cost":3,"ability":"Cancela un ataque oponente. Luego, baraja una carta de tu Cementerio en tu Mazo Castillo por cada Aliado oponente en juego.","flavour":""},
+{"id":19177,"number":"005","name":"Jubokku","type":"Tótem","rarity":"Real","cost":3,"ability":"En tu Fase de Vigilia, una vez por turno, puedes mostrar las 2 primeras cartas de tu Mazo, pon una en tu Mano y la otra en tu Cementerio.","flavour":""},
+{"id":19178,"number":"006","name":"Armadura de valkirias","type":"Oro","rarity":"Vasallo","cost":0,"ability":"Si este Oro esta en tu Reserva de Oros, puedes desterrarlo para prevenir que uno de tus Aliados sea destruido.","flavour":""},
+{"id":19179,"number":"007","name":"El dorado","type":"Oro","rarity":"Real","saga":"La Ira del Nahual","cost":0,"ability":"Cuando este Oro entra en juego, puedes robar 1 carta de tu Mazo Castillo. Luego, descarta 1 carta de tu Mano.","flavour":""},
+{"id":19180,"number":"008","name":"Templo de tenochtitlan","type":"Tótem","rarity":"Real","cost":4,"ability":"En tu Fase de Vigilia, puedes jugar este Tótem desde tu Cementerio. Puedes desterrar este Tótem para destruir una carta oponente que no sea Oro.","flavour":""},
+{"id":19181,"number":"009","name":"Balas de plata","type":"Arma","rarity":"Real","cost":2,"ability":"El portador gana 2 a la fuerza. Cuando entra en juego, puedes barajar 2 cartas de tu Cementerio en tu Mazo Castillo.","flavour":""},
+{"id":19182,"number":"010","name":"Acto de fe","type":"Talismán","rarity":"Real","cost":4,"ability":"Cuando juegues esta carta, destiérrala. Anula una carta que no sea Oro. Luego, agrupa 2 Oros que controles.","flavour":""},
+{"id":19183,"number":"011","name":"Tormenta de sangre","type":"Talismán","rarity":"Real","cost":2,"ability":"Baraja hasta 4 cartas de tu Cementerio en tu Mazo Castillo o destierra 2 de cartas de un Cementerio.","flavour":""},
+{"id":19184,"number":"012","name":"Forma voladora","type":"Talismán","rarity":"Real","cost":5,"ability":"Elije un número. Las cartas en juego con Coste igual al numero elegido pierden su habilidad y son destruidas.","flavour":""},
+{"id":19185,"number":"013","name":"Puerta del valhalla","type":"Tótem","rarity":"Real","cost":3,"ability":"Una vez por turno, tu oponente bota 1 carta de su Mazo Castillo por cada Aliado que haya sido declarado atacante este turno.","flavour":""},
+{"id":19186,"number":"014","name":"Trampa tanuki","type":"Talismán","rarity":"Real","cost":3,"ability":"Para jugar esta carta debes barajar un Aliado que controles en el Mazo Castillo de su dueño. Luego, busca un Aliado del mismo Coste que el Aliado barajado en tu Mazo Castillo y juégalo sin pagar su Coste.","flavour":""},
+{"id":19187,"number":"015","name":"Corona triunfal","type":"Oro","rarity":"Vasallo","cost":0,"ability":"","flavour":""},
+{"id":19188,"number":"016","name":"Rosa de muerte","type":"Oro","rarity":"Vasallo","cost":0,"ability":"","flavour":""},
+{"id":19189,"number":"017","name":"Trarilonco","type":"Oro","rarity":"Vasallo","cost":0,"ability":"","flavour":""},
+{"id":19190,"number":"018","name":"Campana dedahmmazedi","type":"Oro","cost":0,"ability":"","flavour":""}
+]

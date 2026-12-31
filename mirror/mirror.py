@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Copia de a poco las imágenes del catálogo de myl-coleccion a webp/<edición>/<número>.webp.
+"""Copia de a poco las imágenes del catálogo (catalog.json) a webp/<edición>/<número>.webp.
 
 Cada corrida baja hasta LIMIT imágenes, una cada DELAY segundos, para no cargar myl.cl. Una edición
 cuyas primeras PROBE imágenes no existen (las 9 más viejas en api.myl.cl) se saltea en esa corrida.
@@ -15,7 +15,7 @@ from pathlib import Path
 
 from PIL import Image
 
-CATALOG = 'https://lucasp90.github.io/myl-coleccion/catalog.json'
+CATALOG = Path('catalog.json')
 ALLOWED_BLOCKS = ('PB', 'PE')
 OUT = Path('webp')
 FAILED = Path('mirror/failed.txt')
@@ -33,7 +33,7 @@ def get(url):
 
 
 def main():
-    catalog = json.loads(get(CATALOG))
+    catalog = json.loads(CATALOG.read_text('utf-8'))
     # Solo Primer Bloque (PB) y Primera Era (PE), priorizando PB primero.
     block_rank = {block: idx for idx, block in enumerate(ALLOWED_BLOCKS)}
     edition_rank = {
