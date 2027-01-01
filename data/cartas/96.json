@@ -1,0 +1,4 @@
+[
+{"id":14586,"number":"001","name":"Armadura dorada","type":"Arma","race":"Sin Raza","rarity":"Promocional","saga":"El Reto","cost":2,"damage":0,"ability":"El portador gana 1 a la fuerza. Puedes desterrar esta Arma para anular un Talismán o Tótem de coste 3 o menos.","flavour":""},
+{"id":14587,"number":"002","name":"Templo de tenochtitlan","type":"Tótem","race":"Sin Raza","rarity":"Promocional","cost":4,"damage":0,"ability":"En tu Fase de Vigilia, puedes jugar este Tótem desde tu Cementerio. Puedes desterrar este Tótem para destruir una carta oponente que no sea Oro. Luego, puedes barajar 3 cartas de tu Cementerio en tu Mazo Castillo.","flavour":""}
+]

@@ -1,0 +1,6 @@
+[
+{"id":2055933,"number":"37","name":"Herrero","type":"Oro","rarity":"Secreta","saga":"Espada Sagrada","cost":0,"ability":"En tu Fase de Vigilia, puedes pagar este Oro para generar 2 Oros para jugar Armas.","flavour":"","image":""},
+{"id":2060719,"number":"38","name":"Nacimiento de Pegaso","type":"Talismán","rarity":"Secreta","saga":"Helénica","cost":1,"ability":"Única. Mira las dos primeras cartas de tu Mazo Castillo. Puedes elegir dejarlas en la parte superior o inferior de tu Castillo. Luego, roba 2 cartas.","flavour":"","image":""},
+{"id":2058000,"number":"39","name":"La llama de Brigit","type":"Oro","rarity":"Secreta","saga":"Hijos de Daana","cost":0,"ability":"En tu Fase de Vigilia, puedes desterrar a La Llama de Brigit para mirar las dos primeras cartas de tu Castillo. Pon una carta en tu Mano y la otra en tu Cementerio.","flavour":"","image":""},
+{"id":2045825,"number":"40","name":"Abu Simbel","type":"Tótem","rarity":"Secreta","saga":"Dominios de Ra","cost":2,"ability":"Cuando entra en juego, puedes barajar una carta de tu Cementerio en tu Mazo Castillo y robar una carta. Puedes destruir este Tótem para prevenir que un Aliado o un Tótem que controles sea destruido o barajado por una habilidad oponente.","flavour":"","image":""}
+]

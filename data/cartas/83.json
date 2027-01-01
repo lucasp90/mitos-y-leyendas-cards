@@ -1,0 +1,15 @@
+[
+{"id":14571,"number":"001","name":"Odin","type":"Talismán","race":"Sin Raza","rarity":"Promocional","saga":"El Reto","cost":1,"damage":0,"ability":"Única. Busca una carta en tu Mazo y ponla en tu Mano.","flavour":""},
+{"id":14572,"number":"002","name":"Galdar","type":"Talismán","race":"Sin Raza","rarity":"Promocional","saga":"Ragnarok","cost":4,"damage":0,"ability":"Copia el efecto de un Talismán de tu Cementerio.","flavour":""},
+{"id":14573,"number":"003","name":"Espada de frey","type":"Arma","race":"Sin Raza","rarity":"Promocional","saga":"Ragnarok","cost":3,"damage":0,"ability":"El portador gana 2 a la fuerza. Cada vez que el portador ataque, puedes robar una carta al final del turno.","flavour":""},
+{"id":14574,"number":"004","name":"Pachamana","type":"Talismán","race":"Sin Raza","rarity":"Promocional","cost":2,"damage":0,"ability":"Busca un Aliado en tu Mazo Castillo y ponlo en tu Mano.","flavour":""},
+{"id":14575,"number":"005","name":"Flechero","type":"Talismán","race":"Sin Raza","rarity":"Promocional","saga":"La Ira del Nahual","cost":1,"damage":0,"ability":"Anula un Talismán.","flavour":""},
+{"id":14576,"number":"006","name":"Stribog","type":"Talismán","race":"Sin Raza","rarity":"Promocional","saga":"Mundo Gótico","cost":5,"damage":0,"ability":"Destruye todos los Aliados en juego.","flavour":""},
+{"id":14577,"number":"007","name":"Fuente de mimir","type":"Talismán","race":"Sin Raza","rarity":"Promocional","saga":"Ragnarok","cost":4,"damage":0,"ability":"Destruye una carta en juego que no sea Oro. Luego, roba 1 carta.","flavour":""},
+{"id":14578,"number":"008","name":"Forma rapaz","type":"Talismán","race":"Sin Raza","rarity":"Promocional","cost":2,"damage":0,"ability":"Mira las 5 primeras cartas de tu Mazo Castillo. Luego, ponlas en cualquier orden en la parte superior de tu Mazo Castillo.","flavour":""},
+{"id":14579,"number":"009","name":"Duelo en el tejado","type":"Talismán","race":"Sin Raza","rarity":"Promocional","cost":2,"damage":0,"ability":"Cada jugador destruye el Aliado de menor fuerza que controle.","flavour":""},
+{"id":14580,"number":"010","name":"Torre del olvido","type":"Tótem","race":"Sin Raza","rarity":"Promocional","cost":2,"damage":0,"ability":"En tu Fase de Vigilia, una vez por turno, puedes desterrar una carta del Cementerio oponente.","flavour":""},
+{"id":14581,"number":"011","name":"Mirada berserker","type":"Talismán","race":"Sin Raza","rarity":"Promocional","saga":"Ragnarok","cost":4,"damage":0,"ability":"Los jugadores destruyen una carta de cada tipo que controlen que no sea Oro.","flavour":""},
+{"id":14582,"number":"012","name":"Hacha de enoch","type":"Arma","race":"Sin Raza","rarity":"Promocional","saga":"Mundo Gótico","cost":2,"damage":0,"ability":"El portador gana 1 a la fuerza. Puedes destruir esta Arma para prevenir que el portador sea destruido.","flavour":""},
+{"id":14583,"number":"013","name":"Chien","type":"Tótem","race":"Sin Raza","rarity":"Promocional","saga":"Espíritu de Dragón","cost":4,"damage":0,"ability":"En tu Fase de Vigilia, una vez por turno, puedes desterrar una carta de tu Mano para buscar una carta en tu Cementerio y ponerla en tu Mano.","flavour":""}
+]

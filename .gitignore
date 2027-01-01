@@ -1,2 +1,5 @@
 node_modules
 image_urls.csv
+importar/raw/
+importar/dist/
+__pycache__/

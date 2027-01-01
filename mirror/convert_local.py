@@ -7,16 +7,14 @@ con los mismos parámetros que mirror/mirror.py (360 px, WebP q75).
 """
 import json
 import re
-import urllib.request
 from pathlib import Path
 
 from PIL import Image, UnidentifiedImageError
 
-CATALOG = 'https://lucasp90.github.io/myl-coleccion/catalog.json'
+CATALOG = Path('catalog.json')
 CARDS_DIR = Path('cards')
 OUT = Path('webp')
 WIDTH = 360
-UA = 'myl-coleccion-mirror (+https://github.com/lucasp90/mitos-y-leyendas-cards)'
 
 LOCAL_FOLDERS = {
     '35_aniversario_ra': 3264,
@@ -26,9 +24,7 @@ LOCAL_FOLDERS = {
 
 
 def load_catalog_numbers():
-    req = urllib.request.Request(CATALOG, headers={'User-Agent': UA})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        cat = json.loads(r.read())
+    cat = json.loads(CATALOG.read_text('utf-8'))
     nums_by_ed = {}
     for p in cat['printings']:
         ed = p[1]
