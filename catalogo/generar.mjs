@@ -207,10 +207,11 @@ export function buildCatalog({ products, lists, formats = [], banlists = {} }, c
   const sagas = Object.fromEntries(lists.sagas.map((s) => [s, []]));
   const counts = new Map();
   const visibleByKey = new Map();
-  const normText = (s) => (s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+  const normText = (s) => (s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
   const reworkSig = (c) => {
     const ab = normText(c.ability);
-    return ab ? `${c.cost ?? ''}|${c.damage ?? ''}|${ab}` : null;
+    const damage = c.type === 'Aliado' ? (c.damage ?? '') : '';
+    return ab ? `${c.cost ?? ''}|${damage}|${ab}` : null;
   };
   for (const product of Object.keys(cardsByProduct).map(Number).sort((a, b) => a - b)) {
     const block = blockByProduct.get(product);

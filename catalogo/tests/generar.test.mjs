@@ -49,16 +49,18 @@ describe('buildCatalog', () => {
         { ...ramses, id: 14, name: 'Gaitas', type: 'Oro', race: null, rarity: 'Real', ability: 'Agrupa este Oro.' },
         { ...ramses, id: 15, name: 'Gaitas', type: 'Oro', race: null, rarity: 'Promocional', ability: '' },
         { ...ramses, id: 16, name: 'Tártaro', rarity: 'Reworks', ability: 'Texto viejo.', obsolete: true },
-        { ...ramses, id: 17, name: 'Tártaro', rarity: 'Reworks', ability: 'Texto nuevo.' },
-        { ...ramses, id: 19, name: 'Tártaro', rarity: 'Legendaria', ability: 'Texto nuevo.' },
+        { ...ramses, id: 17, name: 'Tártaro', rarity: 'Reworks', ability: 'Texto "nuevo".' },
+        { ...ramses, id: 19, name: 'Tártaro', rarity: 'Legendaria', ability: 'Texto "nuevo""' },
         { ...ramses, id: 20, name: 'Tártaro', rarity: 'Real', ability: 'Texto original.' },
         { ...ramses, id: 21, name: 'Oro Rework', type: 'Oro', race: null, rarity: 'Reworks', ability: '' },
+        { ...ramses, id: 22, name: 'Cuna', type: 'Oro', race: null, rarity: 'Reworks', cost: 2, damage: undefined, ability: 'Roba 2.' },
+        { ...ramses, id: 23, name: 'Cuna', type: 'Oro', race: null, rarity: 'Real', cost: 2, damage: 0, ability: 'Roba 2' },
         { ...ramses, id: 18, name: 'Forzada', unique: true, ability: '' },
       ],
     });
     assert.deepEqual(c.unique, [10, 18]);
     assert.deepEqual(c.basicGolds, [12, 13]);
-    assert.deepEqual(c.reworks, { 'PB|tartaro': [17, 19], 'PB|oro rework': [21] });
+    assert.deepEqual(c.reworks, { 'PB|tartaro': [17, 19], 'PB|oro rework': [21], 'PB|cuna': [22, 23] });
   });
 });
 
