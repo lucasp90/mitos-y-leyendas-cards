@@ -48,14 +48,17 @@ describe('buildCatalog', () => {
         { ...ramses, id: 13, name: 'Oro Inicial', type: 'Oro', race: null, rarity: 'Oro Básico', ability: 'Oro sin habilidad.' },
         { ...ramses, id: 14, name: 'Gaitas', type: 'Oro', race: null, rarity: 'Real', ability: 'Agrupa este Oro.' },
         { ...ramses, id: 15, name: 'Gaitas', type: 'Oro', race: null, rarity: 'Promocional', ability: '' },
-        { ...ramses, id: 16, name: 'Tártaro', rarity: 'Reworks', obsolete: true },
-        { ...ramses, id: 17, name: 'Tártaro', rarity: 'Reworks' },
+        { ...ramses, id: 16, name: 'Tártaro', rarity: 'Reworks', ability: 'Texto viejo.', obsolete: true },
+        { ...ramses, id: 17, name: 'Tártaro', rarity: 'Reworks', ability: 'Texto nuevo.' },
+        { ...ramses, id: 19, name: 'Tártaro', rarity: 'Legendaria', ability: 'Texto nuevo.' },
+        { ...ramses, id: 20, name: 'Tártaro', rarity: 'Real', ability: 'Texto original.' },
+        { ...ramses, id: 21, name: 'Oro Rework', type: 'Oro', race: null, rarity: 'Reworks', ability: '' },
         { ...ramses, id: 18, name: 'Forzada', unique: true, ability: '' },
       ],
     });
     assert.deepEqual(c.unique, [10, 18]);
     assert.deepEqual(c.basicGolds, [12, 13]);
-    assert.deepEqual(c.reworks, { 'PB|tartaro': [17] });
+    assert.deepEqual(c.reworks, { 'PB|tartaro': [17, 19], 'PB|oro rework': [21] });
   });
 });
 

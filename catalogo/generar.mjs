@@ -206,6 +206,12 @@ export function buildCatalog({ products, lists, formats = [], banlists = {} }, c
   const printings = [], hidden = [], totals = {}, unique = [], basicGolds = [], reworks = {};
   const sagas = Object.fromEntries(lists.sagas.map((s) => [s, []]));
   const counts = new Map();
+  const visibleByKey = new Map();
+  const normText = (s) => (s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+  const reworkSig = (c) => {
+    const ab = normText(c.ability);
+    return ab ? `${c.cost ?? ''}|${c.damage ?? ''}|${ab}` : null;
+  };
   for (const product of Object.keys(cardsByProduct).map(Number).sort((a, b) => a - b)) {
     const block = blockByProduct.get(product);
     for (const c of cardsByProduct[product]) {
@@ -215,14 +221,30 @@ export function buildCatalog({ products, lists, formats = [], banlists = {} }, c
       if (!c.hidden) {
         counts.set(product, (counts.get(product) ?? 0) + 1);
         const key = cardKey(block, c.name);
+        (visibleByKey.get(key) ?? visibleByKey.set(key, []).get(key)).push(c);
         if (c.unique ?? isUniqueAbility(c.ability)) unique.push(c.id);
         const isBasic =
           c.basicGold ??
-          (c.type === 'Oro' && (c.rarity === 'Oro Básico' || (isNoAbilityText(c.ability) && !abilityGoldKeys.has(key))));
+          (c.type === 'Oro' &&
+            (c.rarity === 'Oro Básico' ||
+              (c.rarity !== 'Reworks' && isNoAbilityText(c.ability) && !abilityGoldKeys.has(key))));
         if (isBasic) basicGolds.push(c.id);
         if (c.rarity === 'Reworks' && !c.obsolete) {
           (reworks[key] ??= []).push(c.id);
         }
+      }
+    }
+  }
+  // Incluir también reimpresiones (Legendaria, Ultra Real, Promocional, etc.) con el mismo texto/stats que el rework vigente.
+  for (const [key, activeIds] of Object.entries(reworks)) {
+    const all = visibleByKey.get(key) ?? [];
+    const activeSet = new Set(activeIds);
+    const sigs = new Set(all.filter((c) => activeSet.has(c.id)).map(reworkSig).filter(Boolean));
+    if (!sigs.size) continue;
+    for (const c of all) {
+      if (!activeSet.has(c.id) && !c.obsolete && sigs.has(reworkSig(c))) {
+        activeIds.push(c.id);
+        activeSet.add(c.id);
       }
     }
   }
