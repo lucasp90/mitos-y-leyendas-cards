@@ -5,6 +5,29 @@ import { pathToFileURL } from 'node:url';
 
 const imageUrl = (product, number) => `https://api.myl.cl/static/cards/${product}/${number}.png`;
 
+export function normalize(text) {
+  return String(text ?? '')
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9ñ]+/g, ' ')
+    .trim();
+}
+
+export function cardKey(block, name) {
+  return `${block ?? ''}|${normalize(name)}`;
+}
+
+export function isUniqueAbility(ability) {
+  if (!ability) return false;
+  return /(^|[.!?(,\n]\s*)(carta\s+[uú]nica([^\p{L}]|$)|[uú]nica(\.|\)|$))/iu.test(ability);
+}
+
+export function isNoAbilityText(ability) {
+  const s = String(ability ?? '').trim();
+  return !s || s === '-' || /^(oro\s+)?sin\s+habilidad\.?$/i.test(s);
+}
+
 /** `cardsByProduct`: { [producto]: cartas de data/cartas/<producto>.json }. Devuelve los errores de los datos. */
 export function validate({ products, lists }, cardsByProduct) {
   const errors = [];
@@ -30,6 +53,9 @@ export function validate({ products, lists }, cardsByProduct) {
       if (c.saga != null && !lists.sagas.includes(c.saga)) errors.push(`${label}: saga "${c.saga}" no está en data/listas.json`);
       for (const field of ['cost', 'damage', 'total']) {
         if (c[field] != null && !Number.isInteger(c[field])) errors.push(`${label}: ${field} tiene que ser un entero`);
+      }
+      for (const field of ['unique', 'basicGold', 'obsolete']) {
+        if (c[field] != null && typeof c[field] !== 'boolean') errors.push(`${label}: ${field} tiene que ser booleano`);
       }
       // Dos cartas con imagen no pueden usar el mismo archivo webp/<producto>/<key o number>.webp.
       const file = c.key ?? c.number;
@@ -57,15 +83,37 @@ export function buildCatalog({ products, lists }, cardsByProduct) {
   const ids = Object.fromEntries(['races', 'rarities', 'types'].map((k) => [
     k, new Map(Object.entries(lists[k]).map(([id, name]) => [name, Number(id)])),
   ]));
-  const printings = [], hidden = [], totals = {};
+  const blockByProduct = new Map(products.map((p) => [p.id, p.block]));
+  const abilityGoldKeys = new Set();
+  for (const [product, cards] of Object.entries(cardsByProduct)) {
+    const block = blockByProduct.get(Number(product));
+    for (const c of cards) {
+      if (!c.hidden && c.type === 'Oro' && c.basicGold !== true && c.rarity !== 'Oro Básico' && !isNoAbilityText(c.ability)) {
+        abilityGoldKeys.add(cardKey(block, c.name));
+      }
+    }
+  }
+  const printings = [], hidden = [], totals = {}, unique = [], basicGolds = [], reworks = {};
   const sagas = Object.fromEntries(lists.sagas.map((s) => [s, []]));
   const counts = new Map();
   for (const product of Object.keys(cardsByProduct).map(Number).sort((a, b) => a - b)) {
+    const block = blockByProduct.get(product);
     for (const c of cardsByProduct[product]) {
       (c.hidden ? hidden : printings).push(compactRow(c, product, ids));
       if (c.total != null) totals[c.id] = c.total;
       if (c.saga) sagas[c.saga].push(c.id);
-      if (!c.hidden) counts.set(product, (counts.get(product) ?? 0) + 1);
+      if (!c.hidden) {
+        counts.set(product, (counts.get(product) ?? 0) + 1);
+        const key = cardKey(block, c.name);
+        if (c.unique ?? isUniqueAbility(c.ability)) unique.push(c.id);
+        const isBasic =
+          c.basicGold ??
+          (c.type === 'Oro' && (c.rarity === 'Oro Básico' || (isNoAbilityText(c.ability) && !abilityGoldKeys.has(key))));
+        if (isBasic) basicGolds.push(c.id);
+        if (c.rarity === 'Reworks' && !c.obsolete) {
+          (reworks[key] ??= []).push(c.id);
+        }
+      }
     }
   }
   return {
@@ -76,6 +124,9 @@ export function buildCatalog({ products, lists }, cardsByProduct) {
     printings,
     totals,
     sagas,
+    unique,
+    basicGolds,
+    reworks,
     // Solo para el gestor: la app y las webs no las muestran.
     ...(hidden.length ? { hidden } : {}),
   };
