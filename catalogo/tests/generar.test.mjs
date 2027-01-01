@@ -1,11 +1,16 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { buildCatalog, readData, validate } from '../generar.mjs';
+import { buildCatalog, cardKey, isNoAbilityText, isUniqueAbility, readData, validate } from '../generar.mjs';
 
 const meta = {
   products: [{ id: 21, title: 'Dominios de Ra', block: 'PB', total: 90 }, { id: 20, title: 'Helénica', block: 'PB' }],
-  lists: { races: { 1: 'Faraón' }, rarities: { 0: 'Promocional', 4: 'Real' }, types: { 1: 'Aliado' }, sagas: ['Helénica', 'Dominios de Ra'] },
+  lists: {
+    races: { 1: 'Faraón' },
+    rarities: { 0: 'Promocional', 4: 'Real', 7: 'Oro', 12: 'Reworks', 13: 'Oro Básico' },
+    types: { 1: 'Aliado', 5: 'Oro' },
+    sagas: ['Helénica', 'Dominios de Ra'],
+  },
 };
 const ramses = { id: 5, number: '001', name: 'Ramses II', type: 'Aliado', race: 'Faraón', rarity: 'Real', saga: 'Dominios de Ra', cost: 4, damage: 3, ability: 'a', flavour: 'b' };
 
@@ -33,16 +38,57 @@ describe('buildCatalog', () => {
     assert.equal(c.hidden[0][0], 5);
     assert.equal(c.editions[0][2], 0);
   });
+
+  it('calcula unique, basicGolds y reworks vigentes respetando overrides', () => {
+    const c = buildCatalog(meta, {
+      21: [
+        { ...ramses, id: 10, name: 'Lugh', ability: 'Destierra cementerio. Carta Única.' },
+        { ...ramses, id: 11, name: 'Normal', ability: 'La única forma de ganar es atacar.' },
+        { ...ramses, id: 12, name: 'Oro Básico', type: 'Oro', race: null, rarity: 'Oro', ability: '' },
+        { ...ramses, id: 13, name: 'Oro Inicial', type: 'Oro', race: null, rarity: 'Oro Básico', ability: 'Oro sin habilidad.' },
+        { ...ramses, id: 14, name: 'Gaitas', type: 'Oro', race: null, rarity: 'Real', ability: 'Agrupa este Oro.' },
+        { ...ramses, id: 15, name: 'Gaitas', type: 'Oro', race: null, rarity: 'Promocional', ability: '' },
+        { ...ramses, id: 16, name: 'Tártaro', rarity: 'Reworks', obsolete: true },
+        { ...ramses, id: 17, name: 'Tártaro', rarity: 'Reworks' },
+        { ...ramses, id: 18, name: 'Forzada', unique: true, ability: '' },
+      ],
+    });
+    assert.deepEqual(c.unique, [10, 18]);
+    assert.deepEqual(c.basicGolds, [12, 13]);
+    assert.deepEqual(c.reworks, { 'PB|tartaro': [17] });
+  });
+});
+
+describe('reglas de texto', () => {
+  it('detecta Carta Única en sus variantes y evita falsos positivos', () => {
+    assert.equal(isUniqueAbility('Destierra. Carta Única.'), true);
+    assert.equal(isUniqueAbility('Única. Roba 1 carta.'), true);
+    assert.equal(isUniqueAbility('Descarta tu mano (unica).'), true);
+    assert.equal(isUniqueAbility('La única forma de jugar.'), false);
+    assert.equal(isUniqueAbility(''), false);
+  });
+
+  it('reconoce textos de oro sin habilidad y arma cardKey normalizado', () => {
+    assert.equal(isNoAbilityText(''), true);
+    assert.equal(isNoAbilityText('-'), true);
+    assert.equal(isNoAbilityText('Oro sin habilidad.'), true);
+    assert.equal(isNoAbilityText('Agrupa este Oro.'), false);
+    assert.equal(cardKey('PB', 'Tártaro'), 'PB|tartaro');
+  });
 });
 
 describe('validate', () => {
   it('acepta datos correctos', () => assert.deepEqual(validate(meta, { 21: [ramses] }), []));
 
-  it('marca ids repetidos, valores fuera de las listas y nombres vacíos', () => {
-    const errors = validate(meta, { 21: [ramses], 20: [{ ...ramses, name: ' ', race: 'Marciano' }] }).join('\n');
+  it('marca ids repetidos, valores fuera de las listas, booleanos inválidos y nombres vacíos', () => {
+    const errors = validate(meta, {
+      21: [ramses],
+      20: [{ ...ramses, name: ' ', race: 'Marciano', obsolete: 'si' }],
+    }).join('\n');
     assert.match(errors, /id repetido/);
     assert.match(errors, /falta el nombre/);
     assert.match(errors, /race "Marciano"/);
+    assert.match(errors, /obsolete tiene que ser booleano/);
   });
 
   it('dos cartas del producto no comparten imagen, salvo que una no tenga', () => {
