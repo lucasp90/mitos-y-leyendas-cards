@@ -1,0 +1,196 @@
+[
+  {
+    "id": "pb-racial-edicion",
+    "name": "Primer Bloque — Racial Edición",
+    "block": "PB",
+    "mode": "racial-edicion",
+    "deckSize": 50,
+    "defaultMaxCopies": 3,
+    "minAllies": 16,
+    "initialGold": {
+      "required": true,
+      "mustBeBasic": true,
+      "includedInDeckSize": true
+    },
+    "reworksReplaceOriginal": true,
+    "allowedSagas": [
+      "Espada Sagrada",
+      "Helénica",
+      "Hijos de Daana",
+      "Dominios de Ra"
+    ],
+    "races": [
+      "Caballero",
+      "Dragón",
+      "Faerie",
+      "Héroe",
+      "Olímpico",
+      "Titán",
+      "Defensor",
+      "Desafiante",
+      "Sombra",
+      "Eterno",
+      "Faraón",
+      "Sacerdote"
+    ],
+    "raceToSaga": {
+      "Caballero": "Espada Sagrada",
+      "Dragón": "Espada Sagrada",
+      "Faerie": "Espada Sagrada",
+      "Héroe": "Helénica",
+      "Olímpico": "Helénica",
+      "Titán": "Helénica",
+      "Defensor": "Hijos de Daana",
+      "Desafiante": "Hijos de Daana",
+      "Sombra": "Hijos de Daana",
+      "Eterno": "Dominios de Ra",
+      "Faraón": "Dominios de Ra",
+      "Sacerdote": "Dominios de Ra"
+    },
+    "banlistId": "pb-racial-edicion-2026-12"
+  },
+  {
+    "id": "pb-racial-libre",
+    "name": "Primer Bloque — Racial Libre",
+    "block": "PB",
+    "mode": "racial-libre",
+    "deckSize": 50,
+    "defaultMaxCopies": 3,
+    "minAllies": 16,
+    "initialGold": {
+      "required": true,
+      "mustBeBasic": true,
+      "includedInDeckSize": true
+    },
+    "reworksReplaceOriginal": true,
+    "allowedSagas": [
+      "Espada Sagrada",
+      "Helénica",
+      "Hijos de Daana",
+      "Dominios de Ra",
+      "Halloween"
+    ],
+    "races": [
+      "Caballero",
+      "Dragón",
+      "Faerie",
+      "Héroe",
+      "Olímpico",
+      "Titán",
+      "Defensor",
+      "Desafiante",
+      "Sombra",
+      "Eterno",
+      "Faraón",
+      "Sacerdote"
+    ],
+    "banlistId": "pb-racial-libre-2026-09"
+  },
+  {
+    "id": "pe-racial-edicion",
+    "name": "Primera Era — Racial Edición",
+    "block": "PE",
+    "mode": "racial-edicion",
+    "deckSize": 50,
+    "defaultMaxCopies": 3,
+    "minAllies": 16,
+    "initialGold": {
+      "required": true,
+      "mustBeBasic": true,
+      "includedInDeckSize": true
+    },
+    "reworksReplaceOriginal": true,
+    "allowedSagas": [
+      "El Reto",
+      "Mundo Gótico",
+      "La Ira del Nahual",
+      "Ragnarok",
+      "Espíritu de Dragón"
+    ],
+    "races": [
+      "Caballero",
+      "Dragón",
+      "Faerie",
+      "Vampiro",
+      "Cazador",
+      "Licántropo",
+      "Guerrero",
+      "Chamán",
+      "Bestia",
+      "Dios",
+      "Abominación",
+      "Bárbaro",
+      "Kami",
+      "Xian",
+      "Criaturas",
+      "Campeón"
+    ],
+    "raceToSaga": {
+      "Caballero": "El Reto",
+      "Dragón": "El Reto",
+      "Faerie": "El Reto",
+      "Vampiro": "Mundo Gótico",
+      "Cazador": "Mundo Gótico",
+      "Licántropo": "Mundo Gótico",
+      "Guerrero": "La Ira del Nahual",
+      "Chamán": "La Ira del Nahual",
+      "Bestia": "La Ira del Nahual",
+      "Dios": "Ragnarok",
+      "Abominación": "Ragnarok",
+      "Bárbaro": "Ragnarok",
+      "Kami": "Espíritu de Dragón",
+      "Xian": "Espíritu de Dragón",
+      "Criaturas": "Espíritu de Dragón",
+      "Campeón": "Espíritu de Dragón"
+    },
+    "banlistId": "pe-racial-edicion-2026-11"
+  },
+  {
+    "id": "pe-racial-libre",
+    "name": "Primera Era — Racial Libre",
+    "block": "PE",
+    "mode": "racial-libre",
+    "deckSize": 50,
+    "defaultMaxCopies": 3,
+    "maxCopiesByType": {
+      "Talismán": 1,
+      "Tótem": 1,
+      "Arma": 1,
+      "Oro": 1
+    },
+    "minAllies": 16,
+    "initialGold": {
+      "required": true,
+      "mustBeBasic": true,
+      "includedInDeckSize": true
+    },
+    "reworksReplaceOriginal": true,
+    "allowedSagas": [
+      "El Reto",
+      "Mundo Gótico",
+      "La Ira del Nahual",
+      "Ragnarok",
+      "Espíritu de Dragón",
+      "La Cofradía"
+    ],
+    "races": [
+      "Caballero",
+      "Dragón",
+      "Faerie",
+      "Vampiro",
+      "Cazador",
+      "Licántropo",
+      "Guerrero",
+      "Chamán",
+      "Bestia",
+      "Dios",
+      "Abominación",
+      "Bárbaro",
+      "Kami",
+      "Xian",
+      "Criaturas",
+      "Campeón"
+    ],
+    "banlistId": "pe-racial-libre-2026-07"
+  }
+]
