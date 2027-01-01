@@ -20,7 +20,7 @@ export function cardKey(block, name) {
 
 export function isUniqueAbility(ability) {
   if (!ability) return false;
-  return /(^|[^\p{L}])carta\s+[uú]nica([^\p{L}]|$)/iu.test(ability) || /(^|[.\s(])[uú]nica(\.|\))/iu.test(ability);
+  return /(^|[.!?(\n]\s*)(carta\s+[uú]nica([^\p{L}]|$)|[uú]nica(\.|\)|$))/iu.test(ability);
 }
 
 export function isNoAbilityText(ability) {

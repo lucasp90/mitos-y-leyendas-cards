@@ -62,9 +62,11 @@ describe('buildCatalog', () => {
 describe('reglas de texto', () => {
   it('detecta Carta Única en sus variantes y evita falsos positivos', () => {
     assert.equal(isUniqueAbility('Destierra. Carta Única.'), true);
+    assert.equal(isUniqueAbility('Desterrarlas. Carta única e Indestructible.'), true);
     assert.equal(isUniqueAbility('Única. Roba 1 carta.'), true);
     assert.equal(isUniqueAbility('Descarta tu mano (unica).'), true);
     assert.equal(isUniqueAbility('La única forma de jugar.'), false);
+    assert.equal(isUniqueAbility('Mientras esté en juego, todas las cartas se consideran Carta Única.'), false);
     assert.equal(isUniqueAbility(''), false);
   });
 
