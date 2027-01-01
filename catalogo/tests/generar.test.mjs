@@ -103,6 +103,64 @@ describe('validate', () => {
   });
 
   it('marca un archivo de cartas sin producto', () => assert.match(validate(meta, { 99: [] }).join(), /99\.json/));
+
+  it('valida formatos y banlists (casos válidos y errores de integridad)', () => {
+    const validFormat = {
+      id: 'pb-racial-edicion',
+      name: 'PB Racial Edición',
+      block: 'PB',
+      mode: 'racial-edicion',
+      deckSize: 50,
+      defaultMaxCopies: 3,
+      minAllies: 16,
+      initialGold: { required: true, mustBeBasic: true, includedInDeckSize: true },
+      reworksReplaceOriginal: true,
+      allowedSagas: ['Dominios de Ra'],
+      races: ['Faraón'],
+      raceToSaga: { Faraón: 'Dominios de Ra' },
+      banlistId: 'pb-test',
+    };
+    const validBanlist = {
+      id: 'pb-test',
+      formatId: 'pb-racial-edicion',
+      name: 'Test',
+      effectiveFrom: '2026-12-03',
+      source: 'oficial',
+      sourceUrl: 'https://blog.myl.cl/test/',
+      limits: { 'PB|ramses ii': 1 },
+      byRace: { Faraón: { 'PB|ramses ii': 0 } },
+      allowedExtra: { bySaga: { 'Dominios de Ra': ['PB|ramses ii'] }, byRace: { Faraón: ['PB|ramses ii'] } },
+    };
+    const validMeta = { ...meta, formats: [validFormat], banlists: { 'pb-test': validBanlist } };
+    assert.deepEqual(validate(validMeta, { 21: [ramses] }), []);
+    const compiled = buildCatalog(validMeta, { 21: [ramses] });
+    assert.equal(compiled.formats.length, 1);
+    assert.equal(compiled.banlists['pb-test'].limits['PB|ramses ii'], 1);
+
+    const brokenMeta = {
+      ...meta,
+      formats: [{ ...validFormat, allowedSagas: ['Inexistente'], raceToSaga: {} }],
+      banlists: {
+        'pb-test': {
+          ...validBanlist,
+          source: 'custom',
+          limits: { 'PB|inexistente': 3, 'PE|ramses ii': 1 },
+          allowedExtra: { byRace: { Marciano: ['PB|fantasma'] } },
+          unimported: ['PB|ramses ii'],
+        },
+      },
+    };
+    const errors = validate(brokenMeta, { 21: [ramses] }).join('\n');
+    assert.match(errors, /saga "Inexistente"/);
+    assert.match(errors, /falta raceToSaga válido/);
+    assert.match(errors, /source tiene que ser "oficial"/);
+    assert.match(errors, /cardKey "PB\|inexistente" no existe/);
+    assert.match(errors, /límite inválido 3/);
+    assert.match(errors, /cardKey "PE\|ramses ii" mal formado/);
+    assert.match(errors, /allowedExtra\.byRace "Marciano"/);
+    assert.match(errors, /cardKey "PB\|fantasma" no existe/);
+    assert.match(errors, /ya existe en data\/cartas\/, quitar de unimported/);
+  });
 });
 
 it('los datos del repo son válidos', () => assert.deepEqual(validate(...readData(new URL('../../', import.meta.url))), []));
