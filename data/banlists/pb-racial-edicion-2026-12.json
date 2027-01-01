@@ -84,7 +84,6 @@
     "PB|red de plata": 2,
     "PB|rito de aton": 1,
     "PB|romulo y remo": 0,
-    "PB|taliesin": 1,
     "PB|tebas": 1,
     "PB|totem de nwyre": 2,
     "PB|traficantes de esclavos": 0,
@@ -93,6 +92,11 @@
     "PB|vuelta a lo primordial": 0,
     "PB|yelmo alejandrino": 0,
     "PB|yvain del leon": 2
+  },
+  "byRace": {
+    "Faerie": {
+      "PB|taliesin": 1
+    }
   },
   "notes": [
     "Las cartas de Drácula, canción de sangre e Inferno, el camino de Dante no están permitidas salvo reimpresiones de cartas de las 4 ediciones o cartas reimpresas con diseño de edición (ej. Beleth, Nephre-Ka)."
