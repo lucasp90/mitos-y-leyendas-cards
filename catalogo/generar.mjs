@@ -36,6 +36,7 @@ export function validate({ products, lists, formats = [], banlists = {} }, cards
   const blockByProduct = new Map(products.map((p) => [p.id, p.block]));
   const productIds = new Set(products.map((p) => p.id));
   const catalogKeys = new Set();
+  const blockByCardId = new Map();
   if (productIds.size !== products.length) errors.push('Hay productos con el id repetido');
   for (const product of Object.keys(cardsByProduct)) {
     if (!productIds.has(Number(product))) errors.push(`data/cartas/${product}.json no tiene producto en data/productos.json`);
@@ -68,6 +69,7 @@ export function validate({ products, lists, formats = [], banlists = {} }, cards
       }
       if (!c.hidden && block && typeof c.name === 'string' && c.name.trim()) {
         catalogKeys.add(cardKey(block, c.name));
+        blockByCardId.set(c.id, block);
       }
     }
   }
@@ -161,6 +163,13 @@ export function validate({ products, lists, formats = [], banlists = {} }, cards
     for (const [race, keys] of Object.entries(b.allowedExtra?.byRace ?? {})) {
       if (!format.races.includes(race)) errors.push(`${label}: allowedExtra.byRace "${race}" no es raza válida de ${format.id}`);
       for (const key of keys ?? []) checkKey(key, `allowedExtra.byRace.${race}`);
+    }
+    if (b.bannedPrintings != null) {
+      if (!Array.isArray(b.bannedPrintings)) errors.push(`${label}: bannedPrintings tiene que ser una lista`);
+      else for (const id of b.bannedPrintings) {
+        if (!Number.isInteger(id) || !blockByCardId.has(id)) errors.push(`${label}: bannedPrintings id ${id} no existe en data/cartas/`);
+        else if (blockByCardId.get(id) !== format.block) errors.push(`${label}: bannedPrintings id ${id} no pertenece a ${format.block}`);
+      }
     }
     for (const key of unimported) {
       if (!usedKeys.has(key)) errors.push(`${label}: "${key}" está en unimported pero no se usa en la banlist`);

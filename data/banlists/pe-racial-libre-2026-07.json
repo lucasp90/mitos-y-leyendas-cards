@@ -104,6 +104,10 @@
     "PE|zeus": 0,
     "PE|zhang guo lao": 1
   },
+  "bannedPrintings": [
+    10843,
+    10864
+  ],
   "unimported": [
     "PE|cipactli",
     "PE|pihuchen"

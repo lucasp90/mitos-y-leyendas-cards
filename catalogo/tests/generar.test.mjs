@@ -128,6 +128,7 @@ describe('validate', () => {
       source: 'oficial',
       sourceUrl: 'https://blog.myl.cl/test/',
       limits: { 'PB|ramses ii': 1 },
+      bannedPrintings: [5],
       byRace: { Faraón: { 'PB|ramses ii': 0 } },
       allowedExtra: { bySaga: { 'Dominios de Ra': ['PB|ramses ii'] }, byRace: { Faraón: ['PB|ramses ii'] } },
     };
@@ -145,6 +146,7 @@ describe('validate', () => {
           ...validBanlist,
           source: 'custom',
           limits: { 'PB|inexistente': 3, 'PE|ramses ii': 1 },
+          bannedPrintings: [999999],
           allowedExtra: { byRace: { Marciano: ['PB|fantasma'] } },
           unimported: ['PB|ramses ii'],
         },
@@ -159,6 +161,7 @@ describe('validate', () => {
     assert.match(errors, /cardKey "PE\|ramses ii" mal formado/);
     assert.match(errors, /allowedExtra\.byRace "Marciano"/);
     assert.match(errors, /cardKey "PB\|fantasma" no existe/);
+    assert.match(errors, /bannedPrintings id 999999 no existe/);
     assert.match(errors, /ya existe en data\/cartas\/, quitar de unimported/);
   });
 });
