@@ -33,7 +33,6 @@
     "PE|einheryar": 2,
     "PE|enjambre": 2,
     "PE|entrenamiento en pilares": 0,
-    "PE|espada real": 0,
     "PE|evocacion": 0,
     "PE|fenghuang": 2,
     "PE|fresno yggdrasil": 0,
@@ -69,7 +68,6 @@
     "PE|nima negra": 0,
     "PE|niten ichi ryu": 0,
     "PE|nott": 0,
-    "PE|oraculo": 0,
     "PE|oraculo de delfos": 0,
     "PE|orejona": 0,
     "PE|persival": 2,
@@ -104,6 +102,10 @@
     "PE|zeus": 0,
     "PE|zhang guo lao": 1
   },
+  "bannedPrintings": [
+    10843,
+    10864
+  ],
   "unimported": [
     "PE|cipactli",
     "PE|pihuchen"
