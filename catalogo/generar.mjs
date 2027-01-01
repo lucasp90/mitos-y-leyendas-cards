@@ -25,7 +25,7 @@ export function isUniqueAbility(ability) {
 
 export function isNoAbilityText(ability) {
   const s = String(ability ?? '').trim();
-  return !s || s === '-' || /^oro\s+sin\s+habilidad\.?$/i.test(s);
+  return !s || s === '-' || /^(oro\s+)?sin\s+habilidad\.?$/i.test(s);
 }
 
 /** `cardsByProduct`: { [producto]: cartas de data/cartas/<producto>.json }. Devuelve los errores de los datos. */

@@ -72,6 +72,7 @@ describe('reglas de texto', () => {
     assert.equal(isNoAbilityText(''), true);
     assert.equal(isNoAbilityText('-'), true);
     assert.equal(isNoAbilityText('Oro sin habilidad.'), true);
+    assert.equal(isNoAbilityText('Sin habilidad'), true);
     assert.equal(isNoAbilityText('Agrupa este Oro.'), false);
     assert.equal(cardKey('PB', 'Tártaro'), 'PB|tartaro');
   });
