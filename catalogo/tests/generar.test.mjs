@@ -129,7 +129,7 @@ describe('validate', () => {
       sourceUrl: 'https://blog.myl.cl/test/',
       limits: { 'PB|ramses ii': 1 },
       byRace: { Faraón: { 'PB|ramses ii': 0 } },
-      allowedExtra: { bySaga: { 'Dominios de Ra': ['PB|ramses ii'] } },
+      allowedExtra: { bySaga: { 'Dominios de Ra': ['PB|ramses ii'] }, byRace: { Faraón: ['PB|ramses ii'] } },
     };
     const validMeta = { ...meta, formats: [validFormat], banlists: { 'pb-test': validBanlist } };
     assert.deepEqual(validate(validMeta, { 21: [ramses] }), []);
@@ -145,6 +145,7 @@ describe('validate', () => {
           ...validBanlist,
           source: 'custom',
           limits: { 'PB|inexistente': 3, 'PE|ramses ii': 1 },
+          allowedExtra: { byRace: { Marciano: ['PB|fantasma'] } },
           unimported: ['PB|ramses ii'],
         },
       },
@@ -156,6 +157,8 @@ describe('validate', () => {
     assert.match(errors, /cardKey "PB\|inexistente" no existe/);
     assert.match(errors, /límite inválido 3/);
     assert.match(errors, /cardKey "PE\|ramses ii" mal formado/);
+    assert.match(errors, /allowedExtra\.byRace "Marciano"/);
+    assert.match(errors, /cardKey "PB\|fantasma" no existe/);
     assert.match(errors, /ya existe en data\/cartas\/, quitar de unimported/);
   });
 });

@@ -158,6 +158,10 @@ export function validate({ products, lists, formats = [], banlists = {} }, cards
       if (!format.allowedSagas.includes(saga)) errors.push(`${label}: allowedExtra.bySaga "${saga}" no pertenece a ${format.id}`);
       for (const key of keys ?? []) checkKey(key, `allowedExtra.bySaga.${saga}`);
     }
+    for (const [race, keys] of Object.entries(b.allowedExtra?.byRace ?? {})) {
+      if (!format.races.includes(race)) errors.push(`${label}: allowedExtra.byRace "${race}" no es raza válida de ${format.id}`);
+      for (const key of keys ?? []) checkKey(key, `allowedExtra.byRace.${race}`);
+    }
     for (const key of unimported) {
       if (!usedKeys.has(key)) errors.push(`${label}: "${key}" está en unimported pero no se usa en la banlist`);
     }
