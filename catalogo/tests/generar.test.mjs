@@ -65,6 +65,7 @@ describe('reglas de texto', () => {
     assert.equal(isUniqueAbility('Desterrarlas. Carta única e Indestructible.'), true);
     assert.equal(isUniqueAbility('Única. Roba 1 carta.'), true);
     assert.equal(isUniqueAbility('Descarta tu mano (unica).'), true);
+    assert.equal(isUniqueAbility('Si ataca, bota 2. (imbloqueable, carta única).'), true);
     assert.equal(isUniqueAbility('La única forma de jugar.'), false);
     assert.equal(isUniqueAbility('Mientras esté en juego, todas las cartas se consideran Carta Única.'), false);
     assert.equal(isUniqueAbility(''), false);
