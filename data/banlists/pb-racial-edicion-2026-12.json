@@ -98,6 +98,39 @@
       "PB|taliesin": 1
     }
   },
+  "allowedExtra": {
+    "bySaga": {
+      "Espada Sagrada": [
+        "PB|dumbarton",
+        "PB|fenex",
+        "PB|isengrim el lobo",
+        "PB|lady calvaur",
+        "PB|reynard el zorro",
+        "PB|vinculo del aullido"
+      ],
+      "Helénica": [
+        "PB|behemot",
+        "PB|damarchus",
+        "PB|lobos de zeus",
+        "PB|lycos de atenas",
+        "PB|melinoe",
+        "PB|sosipolis",
+        "PB|soteira"
+      ],
+      "Hijos de Daana": [
+        "PB|beleth",
+        "PB|ceangal an fhanaigh",
+        "PB|ceilican seelie",
+        "PB|juicio de tutatis"
+      ],
+      "Dominios de Ra": [
+        "PB|ataud de ramses",
+        "PB|ib mut",
+        "PB|nacer de la muerte",
+        "PB|nephre ka"
+      ]
+    }
+  },
   "notes": [
     "Las cartas de Drácula, canción de sangre e Inferno, el camino de Dante no están permitidas salvo reimpresiones de cartas de las 4 ediciones o cartas reimpresas con diseño de edición (ej. Beleth, Nephre-Ka)."
   ]
