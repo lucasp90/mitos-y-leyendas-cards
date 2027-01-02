@@ -170,7 +170,7 @@
 {"id":19377,"number":"169","name":"Minotauro","type":"Aliado","rarity":"Cortesano","saga":"El Reto","cost":2,"damage":2,"ability":"Por cada Aliado que tengas en juego, gana +1 a la fuerza.","flavour":""},
 {"id":19378,"number":"170","name":"Ninfas","type":"Aliado","race":"Faerie","rarity":"Cortesano","saga":"El Reto","ability":"","flavour":""},
 {"id":19379,"number":"171","name":"Shuar","type":"Aliado","race":"Guerrero","rarity":"Cortesano","saga":"La Ira del Nahual","cost":2,"damage":2,"ability":"Cuando entra en juego nombra una carta, esta y sus copias perderan su habilidad por el resto del juego.","flavour":""},
-{"id":19380,"number":"172","name":"Tezcatlipoca","type":"Aliado","race":"Chamán","rarity":"Cortesano","saga":"La Cofradía","ability":"","flavour":""},
+{"id":19380,"number":"172","name":"Tezcaltlipoca","type":"Aliado","race":"Chamán","rarity":"Cortesano","saga":"La Cofradía","ability":"","flavour":""},
 {"id":19381,"number":"173","name":"Abominacion","type":"Aliado","rarity":"Real","saga":"Mundo Gótico","cost":0,"ability":"Mientras este aliado esté en juego no podrás ser atacado.","flavour":""},
 {"id":19382,"number":"174","name":"Brujo chilote","type":"Aliado","race":"Chamán","rarity":"Real","saga":"El Reto","cost":3,"damage":2,"ability":"Puedes pagar 3 de Oro para barajar un Aliado en el Mazo Castillo de su dueño.","flavour":""},
 {"id":19383,"number":"175","name":"Duende","type":"Aliado","race":"Faerie","rarity":"Real","saga":"El Reto","cost":3,"damage":2,"ability":"Cuando entra en juego tu oponente bota 4 cartas de su Mazo Castillo.","flavour":""},
